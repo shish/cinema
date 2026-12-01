@@ -1,4 +1,4 @@
-FROM astral/uv:0.13.6-alpine
+FROM astral/uv:0.13.10-alpine
 WORKDIR /app
 COPY --from=mwader/static-ffmpeg:9.0.2 /ffmpeg /ffprobe /usr/local/bin/
 RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
