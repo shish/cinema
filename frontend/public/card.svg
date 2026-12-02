@@ -3,8 +3,8 @@
 
 <svg
    width="1200"
-   height="628"
-   viewBox="0 0 1200 628"
+   height="630"
+   viewBox="0 0 1200 630"
    version="1.1"
    id="svg1"
    inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
@@ -82,7 +82,7 @@
        id="g4"
        inkscape:label="walls">
       <path
-         style="fill:#282828;stroke:#ffffff;fill-opacity:1"
+         style="fill:#282828;fill-opacity:1;stroke:#ffffff"
          d="m 0,0 200,100 h 800 L 1200,0 Z"
          id="path1" />
       <path
