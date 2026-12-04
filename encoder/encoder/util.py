@@ -31,7 +31,7 @@ def ffprobe(path_in: Path) -> dict:
 def write_if_changed(path: Path, data: str) -> None:
     try:
         old_data = path.read_text()
-    except Exception:
+    except OSError:
         old_data = None
     if data != old_data:
         path.write_text(data, encoding="utf-8")
@@ -69,7 +69,7 @@ def wait_for_changes(directory: Path, loop_interval: int):
 
     while True:
         for event in watcher.event_gen(yield_nones=False, timeout_s=loop_interval):
-            _, action, dir, file = event
+            _, action, _dir, file = event
             log.info(f"File event detected: {action} / {file}")
             break
         else:

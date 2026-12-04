@@ -23,5 +23,5 @@ class Source:
         try:
             ffprobe_json = ffprobe(self.path)
             return float(ffprobe_json["format"]["duration"])
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None

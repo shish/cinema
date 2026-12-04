@@ -42,10 +42,7 @@ class MovieDB:
 
     def encode(self, threads: int = 1) -> None:
         # Collect all encode targets
-        targets = []
-        for m in self.movies:
-            for t in m.targets.values():
-                targets.append(t)
+        targets = [target for movie in self.movies for target in movie.targets.values()]
 
         if threads == 1:
             # Sequential execution
@@ -63,7 +60,7 @@ class MovieDB:
                     target = futures[future]
                     try:
                         future.result()
-                    except Exception as e:
+                    except Exception as e:  # noqa: BLE001
                         log.error(f"Error encoding {target}: {e}")
 
     def export(self) -> None:
