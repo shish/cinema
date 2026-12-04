@@ -9,6 +9,26 @@ log = logging.getLogger(__name__)
 
 
 class Cache:
+    """
+    >>> import tempfile
+    >>> tmp = tempfile.NamedTemporaryFile(suffix=".json")
+
+    >>> cache = Cache(Path(tmp.name))
+    >>> cache.get("key")
+    >>> cache.set("key", "foo")
+    >>> cache.get("key")
+    'foo'
+    >>> cache.get_or_set("key", lambda: "bar")
+    'foo'
+    >>> cache.clear()
+    >>> cache.get_or_set("key", lambda: "bar")
+    'bar'
+    >>> cache.save()
+
+    >>> cache2 = Cache(Path(tmp.name))
+    >>> cache2.get("key")
+    'bar'
+    """
     def __init__(self, path: Path):
         self.path = path
         self.storage: dict[str, t.Any] = {}
