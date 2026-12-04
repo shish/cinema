@@ -12,10 +12,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "mypy>=2.4.1",
     "pytest>=9.2.0",
-    "ruff>=0.17.3",
-    "types-tqdm>=4.70.0.20260906",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+    "types-tqdm>=4.70.0.20261122",
 ]
 
 [tool.uv]
@@ -24,5 +24,5 @@ package = true
 [project.scripts]
 encoder = "encoder.__main__:main"
 
-[tool.mypy]
-disable_error_code = ["import-untyped"]
+[tool.pytest.ini_options]
+addopts = ["--doctest-modules"]

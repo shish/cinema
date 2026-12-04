@@ -40,7 +40,9 @@ def write_if_changed(path: Path, data: str) -> None:
 def get_lang(video: Path, subtitle: Path) -> str:
     """
     Get language code from subtitle filename.
-    E.g. "movie.en.srt" -> "en"
+
+    >>> get_lang(Path("movie.mp4"), Path("movie.en.srt"))
+    'en'
     """
     video_stem = video.stem
     subtitle_stem = subtitle.stem
