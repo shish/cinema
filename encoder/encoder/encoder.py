@@ -6,6 +6,7 @@ import shlex
 import shutil
 import socket
 import subprocess
+import typing as t
 from abc import ABC, abstractmethod
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def _temp_path(path: Path) -> Path:
 
 class Encoder(ABC):
     # fmt: off
-    FFMPEG_BASE: list[str] = [
+    FFMPEG_BASE: t.ClassVar[list[str]] = [
         "ffmpeg",
         "-hide_banner",
         "-loglevel", "quiet",
@@ -112,7 +113,7 @@ class Encoder(ABC):
 
 class EncodeVideo(Encoder):
     # height, video bandwidth, audio bandwidth
-    FMTS = [
+    FMTS: t.ClassVar[list[tuple[int, str, str]]] = [
         (720, "3M", "256k"),
         (480, "2M", "192k"),
         (360, "1M", "128k"),
@@ -154,7 +155,7 @@ class EncodeVideo(Encoder):
             active_fmts.append((input_height, "1M", "128k"))
 
         # clone input video stream, resize clone #n to height=fmts[n][0]
-        filt = "[0:v]split=%d" % len(active_fmts)
+        filt = f"[0:v]split={len(active_fmts)}"
         filt += "".join(f"[v{d + 1}]" for d in range(len(active_fmts))) + "; "
         filt += "; ".join([
             f"[v{n}]scale=w=-2:h={px}[v{n}out]"

@@ -16,7 +16,7 @@ class Cache:
         if self.path.exists():
             try:
                 self.storage = json.loads(self.path.read_text())
-            except Exception:
+            except (OSError, json.JSONDecodeError):
                 log.warning("Failed to load cache, starting fresh")
                 self.storage = {}
 
@@ -25,7 +25,7 @@ class Cache:
             write_if_changed(
                 self.path, json.dumps(self.storage, indent=4, ensure_ascii=False)
             )
-        except Exception as e:
+        except (OSError, TypeError) as e:
             log.error(f"Failed to save cache: {e}")
 
     def get(self, key: str) -> t.Any | None:
