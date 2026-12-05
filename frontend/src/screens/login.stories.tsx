@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
+import preview from '../../.storybook/preview';
 import { SettingsProvider } from '../providers/settings';
 import { LoginScreen } from './login';
 
-const meta: Meta<typeof LoginScreen> = {
+const meta = preview.meta({
     title: 'Screens/Login',
     component: LoginScreen,
     parameters: {
@@ -22,12 +22,9 @@ const meta: Meta<typeof LoginScreen> = {
             </SettingsProvider>
         ),
     ],
-};
+});
 
-export default meta;
-type Story = StoryObj<typeof LoginScreen>;
-
-export const Default: Story = {
+export const Default = meta.story({
     parameters: {
         docs: {
             description: {
@@ -35,33 +32,33 @@ export const Default: Story = {
             },
         },
     },
-};
+});
 
-export const DisplayMobilePortrait: Story = {
+export const DisplayMobilePortrait = meta.story({
     globals: {
         viewport: { value: 'mobile1', isRotated: false },
     },
-};
+});
 
-export const DisplayMobileLandscape: Story = {
+export const DisplayMobileLandscape = meta.story({
     globals: {
         viewport: { value: 'mobile1', isRotated: true },
     },
-};
+});
 
-export const DisplayTablet: Story = {
+export const DisplayTablet = meta.story({
     globals: {
         viewport: { value: 'tablet', isRotated: true },
     },
-};
+});
 
-export const DisplayDesktop: Story = {
+export const DisplayDesktop = meta.story({
     globals: {
         viewport: { value: 'desktop', isRotated: false },
     },
-};
+});
 
-export const InteractiveLogin: Story = {
+export const InteractiveLogin = meta.story({
     parameters: {
         docs: {
             description: {
@@ -89,9 +86,9 @@ export const InteractiveLogin: Story = {
         const joinButton = canvas.getByRole('button', { name: 'Join' });
         expect(joinButton).toBeInTheDocument();
     },
-};
+});
 
-export const InfoMenuDesktop: Story = {
+export const InfoMenuDesktop = meta.story({
     globals: {
         viewport: { value: 'desktop', isRotated: false },
     },
@@ -118,9 +115,9 @@ export const InfoMenuDesktop: Story = {
         expect(githubLink).toBeInTheDocument();
         expect(githubLink).toHaveAttribute('href', 'https://github.com/shish/cinema');
     },
-};
+});
 
-export const InfoMenuMobile: Story = {
+export const InfoMenuMobile = meta.story({
     globals: {
         viewport: { value: 'mobile1', isRotated: false },
     },
@@ -142,4 +139,4 @@ export const InfoMenuMobile: Story = {
         const dialog = canvasElement.querySelector('#dialog');
         expect(dialog).toBeInTheDocument();
     },
-};
+});

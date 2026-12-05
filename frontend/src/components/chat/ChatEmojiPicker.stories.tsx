@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { PointerEventsCheckLevel } from '@testing-library/user-event';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import type { ChatMessage, MessageType } from '../../types';
 import { Chat } from './Chat';
 
-const meta: Meta<typeof Chat> = {
+const meta = preview.meta({
     title: 'Components/Chat/Emoji Picker',
     component: Chat,
     parameters: {
@@ -25,10 +25,7 @@ const meta: Meta<typeof Chat> = {
             </div>
         ),
     ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Chat>;
+});
 
 // Helper function to create chat messages
 const createMessage = (user: string, message: string, type: MessageType = 'chat', timestamp?: number): ChatMessage => ({
@@ -50,7 +47,7 @@ const mockCommands = {
     },
 };
 
-export const EmojiPickerButton: Story = {
+export const EmojiPickerButton = meta.story({
     args: {
         log: [createMessage('Alice', 'Click the emoji button to open the picker')],
         users: ['Alice', 'Bob', 'Charlie'],
@@ -116,4 +113,4 @@ export const EmojiPickerButton: Story = {
         // Verify textarea has focus after emoji selection
         expect(textarea).toHaveFocus();
     },
-};
+});

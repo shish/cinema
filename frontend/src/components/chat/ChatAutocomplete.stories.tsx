@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import type { ChatMessage, MessageType } from '../../types';
 import { Chat } from './Chat';
 import css from './Chat.module.scss';
 
-const meta: Meta<typeof Chat> = {
+const meta = preview.meta({
     title: 'Components/Chat/Autocomplete',
     component: Chat,
     parameters: {
@@ -25,10 +25,7 @@ const meta: Meta<typeof Chat> = {
             </div>
         ),
     ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Chat>;
+});
 
 // Helper function to create chat messages
 const createMessage = (user: string, message: string, type: MessageType = 'chat', timestamp?: number): ChatMessage => ({
@@ -50,7 +47,7 @@ const mockCommands = {
     },
 };
 
-export const Command: Story = {
+export const Command = meta.story({
     args: {
         log: [createMessage('Alice', 'Try typing /m to autocomplete /me')],
         users: ['Alice', 'Bob', 'Charlie'],
@@ -97,9 +94,9 @@ export const Command: Story = {
             expect(textarea.value).toBe('/me ');
         });
     },
-};
+});
 
-export const User: Story = {
+export const User = meta.story({
     args: {
         log: [createMessage('Bob', 'Try typing @Al to mention Alice')],
         users: ['Alice', 'Bob', 'Charlie'],
@@ -142,9 +139,9 @@ export const User: Story = {
             expect(textarea.value).toBe('@Alice ');
         });
     },
-};
+});
 
-export const Emoji: Story = {
+export const Emoji = meta.story({
     args: {
         log: [createMessage('Charlie', 'Try typing :sm to get smile emojis')],
         users: ['Alice', 'Bob', 'Charlie'],
@@ -198,9 +195,9 @@ export const Emoji: Story = {
             expect(textarea.value).not.toBe(':sm');
         });
     },
-};
+});
 
-export const Navigation: Story = {
+export const Navigation = meta.story({
     args: {
         log: [createMessage('Alice', 'Try using arrow keys to navigate autocomplete')],
         users: ['Alice', 'Bob', 'Charlie', 'Carol', 'Chris'],
@@ -255,4 +252,4 @@ export const Navigation: Story = {
             expect(textarea.value).toMatch(/@C\w+\s/);
         });
     },
-};
+});

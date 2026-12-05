@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import type { Movie } from '../../types';
 import { MovieSelectDialog } from './MovieSelectDialog';
 
@@ -29,7 +29,7 @@ function InteractiveMovieSelectDialog({
     );
 }
 
-const meta: Meta<typeof InteractiveMovieSelectDialog> = {
+const meta = preview.meta({
     title: 'Components/Dialogs/MovieSelectDialog',
     component: InteractiveMovieSelectDialog,
     parameters: {
@@ -41,10 +41,7 @@ const meta: Meta<typeof InteractiveMovieSelectDialog> = {
             },
         },
     },
-};
-
-export default meta;
-type Story = StoryObj<typeof InteractiveMovieSelectDialog>;
+});
 
 // Helper to create mock movies
 const createMovie = (id: string, title: string): Movie => ({
@@ -83,14 +80,14 @@ for (let i = 1; i <= 50; i++) {
     manyMovies[`${folder}/Movie ${i}`] = createMovie(`${folder}/Movie ${i}`, `Movie ${i}`);
 }
 
-export const Empty: Story = {
+export const Empty = meta.story({
     args: {
         movies: {},
         initialSelectedMovieId: null,
     },
-};
+});
 
-export const SingleFolder: Story = {
+export const SingleFolder = meta.story({
     args: {
         movies: singleFolderMovies,
         initialSelectedMovieId: null,
@@ -102,9 +99,9 @@ export const SingleFolder: Story = {
             },
         },
     },
-};
+});
 
-export const SingleFolderWithSelection: Story = {
+export const SingleFolderWithSelection = meta.story({
     args: {
         movies: singleFolderMovies,
         initialSelectedMovieId: 'movies/Inception',
@@ -116,9 +113,9 @@ export const SingleFolderWithSelection: Story = {
             },
         },
     },
-};
+});
 
-export const MultipleFolders: Story = {
+export const MultipleFolders = meta.story({
     args: {
         movies: multipleFolderMovies,
         initialSelectedMovieId: null,
@@ -130,9 +127,9 @@ export const MultipleFolders: Story = {
             },
         },
     },
-};
+});
 
-export const ManyMovies: Story = {
+export const ManyMovies = meta.story({
     args: {
         movies: manyMovies,
         initialSelectedMovieId: null,
@@ -144,9 +141,9 @@ export const ManyMovies: Story = {
             },
         },
     },
-};
+});
 
-export const SelectMovie: Story = {
+export const SelectMovie = meta.story({
     args: {
         movies: singleFolderMovies,
         initialSelectedMovieId: null,
@@ -172,9 +169,9 @@ export const SelectMovie: Story = {
         // The dialog should close after selection
         // (In the interactive wrapper, it shows "Dialog closed" message)
     },
-};
+});
 
-export const FilterByFolder: Story = {
+export const FilterByFolder = meta.story({
     args: {
         movies: multipleFolderMovies,
         initialSelectedMovieId: null,
@@ -205,9 +202,9 @@ export const FilterByFolder: Story = {
         expect(filteredMovieItems.length).toBeLessThan(initialCount);
         expect(filteredMovieItems.length).toBeGreaterThan(0);
     },
-};
+});
 
-export const ClearSelection: Story = {
+export const ClearSelection = meta.story({
     args: {
         movies: singleFolderMovies,
         initialSelectedMovieId: 'movies/Inception',
@@ -231,9 +228,9 @@ export const ClearSelection: Story = {
 
         // Dialog should close
     },
-};
+});
 
-export const CloseDialog: Story = {
+export const CloseDialog = meta.story({
     args: {
         movies: singleFolderMovies,
         initialSelectedMovieId: null,
@@ -257,9 +254,9 @@ export const CloseDialog: Story = {
 
         // Dialog should close
     },
-};
+});
 
-export const LongTitles: Story = {
+export const LongTitles = meta.story({
     args: {
         movies: {
             'movies/Very Long Movie Title That Should Be Truncated': createMovie(
@@ -281,4 +278,4 @@ export const LongTitles: Story = {
             },
         },
     },
-};
+});

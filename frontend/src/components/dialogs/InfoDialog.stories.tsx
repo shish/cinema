@@ -1,19 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import { InfoDialog } from './InfoDialog';
 
-const meta: Meta<typeof InfoDialog> = {
+const meta = preview.meta({
     title: 'Components/Dialogs/InfoDialog',
     component: InfoDialog,
     parameters: {
         layout: 'fullscreen',
     },
-};
+});
 
-export default meta;
-type Story = StoryObj<typeof InfoDialog>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         setShowInfo: fn(),
     },
@@ -24,4 +21,4 @@ export const Default: Story = {
             },
         },
     },
-};
+});

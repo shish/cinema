@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import preview from '../../../.storybook/preview';
 import type { ChatMessage, MessageType } from '../../types';
 import { Chat } from './Chat';
 
-const meta: Meta<typeof Chat> = {
+const meta = preview.meta({
     title: 'Components/Chat/Messages',
     component: Chat,
     parameters: {
@@ -23,10 +23,7 @@ const meta: Meta<typeof Chat> = {
             </div>
         ),
     ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Chat>;
+});
 
 // Helper function to create chat messages
 const createMessage = (user: string, message: string, type: MessageType = 'chat', timestamp?: number): ChatMessage => ({
@@ -48,15 +45,15 @@ const mockCommands = {
     },
 };
 
-export const Empty: Story = {
+export const Empty = meta.story({
     args: {
         log: [],
         users: ['Alice', 'Bob', 'Charlie'],
         commands: mockCommands,
     },
-};
+});
 
-export const BasicMessages: Story = {
+export const BasicMessages = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Hello everyone!'),
@@ -66,9 +63,9 @@ export const BasicMessages: Story = {
         users: ['Alice', 'Bob', 'Charlie'],
         commands: mockCommands,
     },
-};
+});
 
-export const OnlineUserMentions: Story = {
+export const OnlineUserMentions = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Hey @Bob, how are you?'),
@@ -86,9 +83,9 @@ export const OnlineUserMentions: Story = {
             },
         },
     },
-};
+});
 
-export const OfflineUserMentions: Story = {
+export const OfflineUserMentions = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Has anyone seen @David lately?'),
@@ -106,9 +103,9 @@ export const OfflineUserMentions: Story = {
             },
         },
     },
-};
+});
 
-export const MixedOnlineOfflineMentions: Story = {
+export const MixedOnlineOfflineMentions = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Hey @Bob and @David, are you there?'),
@@ -127,9 +124,9 @@ export const MixedOnlineOfflineMentions: Story = {
             },
         },
     },
-};
+});
 
-export const SystemMessages: Story = {
+export const SystemMessages = meta.story({
     args: {
         log: [
             createMessage('System', 'Welcome to the chat!', 'system'),
@@ -142,9 +139,9 @@ export const SystemMessages: Story = {
         users: ['Alice', 'Bob', 'Charlie'],
         commands: mockCommands,
     },
-};
+});
 
-export const ActionMessages: Story = {
+export const ActionMessages = meta.story({
     args: {
         log: [
             createMessage('Alice', 'waves hello', 'action'),
@@ -155,9 +152,9 @@ export const ActionMessages: Story = {
         users: ['Alice', 'Bob', 'Charlie'],
         commands: mockCommands,
     },
-};
+});
 
-export const WithSpoilers: Story = {
+export const WithSpoilers = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Did you see the latest episode?'),
@@ -176,9 +173,9 @@ export const WithSpoilers: Story = {
             },
         },
     },
-};
+});
 
-export const LongConversation: Story = {
+export const LongConversation = meta.story({
     args: {
         log: [
             createMessage('Alice', 'Good morning everyone!', 'chat', 1000000),
@@ -220,4 +217,4 @@ export const LongConversation: Story = {
             },
         },
     },
-};
+});

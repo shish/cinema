@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
+import preview from '../../../.storybook/preview';
 import { SettingsContext, type SettingsContextType } from '../../providers/settings';
 import { SettingsDialog } from './SettingsDialog';
 
@@ -70,18 +70,15 @@ function SettingsDialogWrapper({
     );
 }
 
-const meta: Meta<typeof SettingsDialogWrapper> = {
+const meta = preview.meta({
     title: 'Components/Dialogs/SettingsDialog',
     component: SettingsDialogWrapper,
     parameters: {
         layout: 'fullscreen',
     },
-};
+});
 
-export default meta;
-type Story = StoryObj<typeof SettingsDialogWrapper>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         initialShowChat: true,
         initialShowSystem: true,
@@ -94,4 +91,4 @@ export const Default: Story = {
             },
         },
     },
-};
+});

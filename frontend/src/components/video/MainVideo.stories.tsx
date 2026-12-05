@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import type { Movie, PlayingState } from '../../types';
 import { MainVideo } from './MainVideo';
 
-const meta: Meta<typeof MainVideo> = {
+const meta = preview.meta({
     title: 'Components/Video/MainVideo',
     component: MainVideo,
     parameters: {
@@ -23,10 +23,7 @@ const meta: Meta<typeof MainVideo> = {
             </div>
         ),
     ],
-};
-
-export default meta;
-type Story = StoryObj<typeof MainVideo>;
+});
 
 // Mock movie data
 const mockMovie: Movie = {
@@ -47,7 +44,7 @@ const mockCallbacks = {
 // Current server time (in seconds)
 const now = Date.now() / 1000;
 
-export const Paused: Story = {
+export const Paused = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -64,9 +61,9 @@ export const Paused: Story = {
             },
         },
     },
-};
+});
 
-export const PausedAtStart: Story = {
+export const PausedAtStart = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -83,9 +80,9 @@ export const PausedAtStart: Story = {
             },
         },
     },
-};
+});
 
-export const Playing: Story = {
+export const Playing = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -102,9 +99,9 @@ export const Playing: Story = {
             },
         },
     },
-};
+});
 
-export const PlayingFromStart: Story = {
+export const PlayingFromStart = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -121,9 +118,9 @@ export const PlayingFromStart: Story = {
             },
         },
     },
-};
+});
 
-export const WithSubtitles: Story = {
+export const WithSubtitles = meta.story({
     args: {
         movie: {
             ...mockMovie,
@@ -143,9 +140,9 @@ export const WithSubtitles: Story = {
             },
         },
     },
-};
+});
 
-export const WithoutSubtitles: Story = {
+export const WithoutSubtitles = meta.story({
     args: {
         movie: {
             ...mockMovie,
@@ -165,9 +162,9 @@ export const WithoutSubtitles: Story = {
             },
         },
     },
-};
+});
 
-export const CustomPoster: Story = {
+export const CustomPoster = meta.story({
     args: {
         movie: {
             ...mockMovie,
@@ -187,9 +184,9 @@ export const CustomPoster: Story = {
             },
         },
     },
-};
+});
 
-export const MidPlayback: Story = {
+export const MidPlayback = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -206,9 +203,9 @@ export const MidPlayback: Story = {
             },
         },
     },
-};
+});
 
-export const InteractiveControls: Story = {
+export const InteractiveControls = meta.story({
     args: {
         movie: mockMovie,
         playingState: {
@@ -233,4 +230,4 @@ export const InteractiveControls: Story = {
             },
         },
     },
-};
+});

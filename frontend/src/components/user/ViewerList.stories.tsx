@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect } from 'storybook/test';
+import preview from '../../../.storybook/preview';
 import type { Viewer } from '../../types';
 import { ViewerList } from './ViewerList';
 import css from './ViewerList.module.scss';
@@ -21,7 +21,7 @@ function InteractiveViewerList({ viewers, initialAdmins }: { viewers: Viewer[]; 
     return <ViewerList viewers={viewers} admins={admins} send={send} />;
 }
 
-const meta: Meta<typeof InteractiveViewerList> = {
+const meta = preview.meta({
     title: 'Components/User/ViewerList',
     component: InteractiveViewerList,
     parameters: {
@@ -35,10 +35,7 @@ const meta: Meta<typeof InteractiveViewerList> = {
     },
     tags: ['autodocs'],
     decorators: [(Story) => <Story />],
-};
-
-export default meta;
-type Story = StoryObj<typeof InteractiveViewerList>;
+});
 
 // Helper to generate viewers
 const generateViewers = (count: number): Viewer[] => {
@@ -84,35 +81,35 @@ const generateViewers = (count: number): Viewer[] => {
     return viewers;
 };
 
-export const Empty: Story = {
+export const Empty = meta.story({
     args: {
         viewers: [],
         initialAdmins: [],
     },
-};
+});
 
-export const SingleUser: Story = {
+export const SingleUser = meta.story({
     args: {
         viewers: [{ name: 'Alice' }],
         initialAdmins: [],
     },
-};
+});
 
-export const SingleAdmin: Story = {
+export const SingleAdmin = meta.story({
     args: {
         viewers: [{ name: 'Alice' }],
         initialAdmins: ['Alice'],
     },
-};
+});
 
-export const FewUsers: Story = {
+export const FewUsers = meta.story({
     args: {
         viewers: generateViewers(3),
         initialAdmins: [],
     },
-};
+});
 
-export const FewUsersWithAdmin: Story = {
+export const FewUsersWithAdmin = meta.story({
     args: {
         viewers: generateViewers(4),
         initialAdmins: ['Bob'],
@@ -127,37 +124,37 @@ export const FewUsersWithAdmin: Story = {
         await userEvent.click(button);
         await expect(button).not.toHaveClass(css.admin);
     },
-};
+});
 
-export const SeveralUsersOneLine: Story = {
+export const SeveralUsersOneLine = meta.story({
     args: {
         viewers: generateViewers(8),
         initialAdmins: ['Alice', 'Charlie'],
     },
-};
+});
 
-export const SeveralUsersTwoLines: Story = {
+export const SeveralUsersTwoLines = meta.story({
     args: {
         viewers: generateViewers(15),
         initialAdmins: ['Alice', 'Diana', 'Grace'],
     },
-};
+});
 
-export const ManyUsers: Story = {
+export const ManyUsers = meta.story({
     args: {
         viewers: generateViewers(30),
         initialAdmins: ['Alice', 'Frank', 'Leo'],
     },
-};
+});
 
-export const HundredsOfUsers: Story = {
+export const HundredsOfUsers = meta.story({
     args: {
         viewers: generateViewers(150),
         initialAdmins: ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'],
     },
-};
+});
 
-export const DuplicateUsers: Story = {
+export const DuplicateUsers = meta.story({
     args: {
         viewers: [
             { name: 'Alice' },
@@ -169,11 +166,11 @@ export const DuplicateUsers: Story = {
         ],
         initialAdmins: ['Alice'],
     },
-};
+});
 
-export const UsersWithSpecialCharacters: Story = {
+export const UsersWithSpecialCharacters = meta.story({
     args: {
         viewers: [{ name: '@Alice' }, { name: 'Bob!' }, { name: 'Charlie?' }, { name: '@Diana!' }, { name: '!!!Eve' }],
         initialAdmins: ['Bob!'],
     },
-};
+});
