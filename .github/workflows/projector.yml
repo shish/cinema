@@ -1,16 +1,18 @@
-name: Frontend
+name: Projector
 
 on:
   push:
     branches:
       - main
     paths:
-      - "frontend/**"
-      - ".github/workflows/frontend.yml"
+      - "projector/**"
+      - "compose.yml"
+      - ".github/workflows/projector.yml"
   pull_request:
     paths:
-      - "frontend/**"
-      - ".github/workflows/frontend.yml"
+      - "projector/**"
+      - "compose.yml"
+      - ".github/workflows/projector.yml"
 
 jobs:
   build:
@@ -23,18 +25,22 @@ jobs:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
       - uses: docker/setup-buildx-action@v4
-      - name: Test image
+      - name: Test backend
         uses: docker/build-push-action@v7
         with:
-          context: ./frontend
-          target: test
+          context: ./projector
+          target: test-backend
+      - name: Test frontend
+        uses: docker/build-push-action@v7
+        with:
+          context: ./projector
+          target: test-frontend
       - name: Build and push production image
         uses: docker/build-push-action@v7
         with:
-          context: ./frontend
-          target: production
+          context: ./projector
           push: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
-          tags: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}-frontend:latest
+          tags: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}-projector:latest
           build-args: |
             BUILD_HASH=${{ github.sha }}
             BUILD_TIME=${{ github.event.repository.updated_at }}
@@ -47,7 +53,7 @@ jobs:
     steps:
       - name: Deploy
         run: |
-          IMG="${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}-frontend"
+          IMG="${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}-projector"
           curl -sS -X POST \
             -H "Authorization: Bearer ${{ secrets.WATCHTOWER_TOKEN }}" \
             "https://watchtower.shish.io/v1/update?images=$IMG"
