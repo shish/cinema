@@ -1,23 +1,27 @@
 use axum::body::Bytes;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::Query;
-use axum::extract::State;
-use axum::{response::IntoResponse, routing::get, Json, Router};
+use axum::extract::{Query, State};
+use axum::http::{header::HOST, Request};
+use axum::{
+    body::Body,
+    response::{Html, IntoResponse, Response},
+    routing::get,
+    Json, Router,
+};
 use clap::Parser;
 use futures::stream::StreamExt;
 use futures::SinkExt;
+use maud::html;
 use serde::Deserialize;
 use std::collections::HashMap;
+use std::convert::Infallible;
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 use tokio::net::TcpListener;
 use tokio::sync::RwLock;
-use tower_http::{
-    services::{ServeDir, ServeFile},
-    trace::TraceLayer,
-};
+use tower_http::{services::ServeDir, trace::TraceLayer};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
 mod errs;
@@ -33,6 +37,7 @@ pub struct LoginArgs {
 struct AppState {
     rooms: RwLock<HashMap<String, Arc<RwLock<room::Room>>>>,
     movie_dir: PathBuf,
+    spa_index: PathBuf,
 }
 
 // A website for watching movies together (backend)
@@ -40,10 +45,10 @@ struct AppState {
 #[clap(author, version, about, long_about = None)]
 pub struct Args {
     /// Where the source videos are
-    #[clap(short = 'm', default_value = "/media/processed")]
+    #[clap(short = 'm', long, default_value = "/media/processed")]
     pub movies: PathBuf,
     /// Where the single-page application files are
-    #[clap(long, default_value = "dist")]
+    #[clap(short = 's', long, default_value = "dist")]
     pub spa: PathBuf,
 }
 
@@ -63,13 +68,24 @@ async fn main() -> anyhow::Result<()> {
     let app_state = Arc::new(AppState {
         rooms: RwLock::new(rooms),
         movie_dir: args.movies,
+        spa_index: args.spa.join("index.html"),
     });
-    let spa_index = args.spa.join("index.html");
+    let index_state = app_state.clone();
+    let index_fallback = tower::service_fn(move |request: Request<Body>| {
+        let state = index_state.clone();
+        async move {
+            let response = match serve_index(request, state).await {
+                Ok(response) => response,
+                Err(error) => error.into_response(),
+            };
+            Ok::<Response, Infallible>(response)
+        }
+    });
     let app = Router::new()
         .route("/api/time", get(handle_time))
         .route("/api/room", get(handle_room))
         .nest_service("/files/", ServeDir::new(&app_state.movie_dir))
-        .fallback_service(ServeDir::new(args.spa).fallback(ServeFile::new(spa_index)))
+        .fallback_service(ServeDir::new(args.spa).fallback(index_fallback))
         .layer(TraceLayer::new_for_http())
         .with_state(app_state);
 
@@ -84,6 +100,78 @@ async fn main() -> anyhow::Result<()> {
 async fn handle_time() -> axum::response::Result<impl IntoResponse, errs::CustomError> {
     let duration = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH)?;
     Ok(Json(duration.as_secs_f64()))
+}
+
+async fn serve_index(
+    request: Request<Body>,
+    state: Arc<AppState>,
+) -> axum::response::Result<Response, errs::CustomError> {
+    let uri = request.uri();
+    let host = request
+        .headers()
+        .get(HOST)
+        .ok_or_else(|| anyhow::anyhow!("request does not contain a Host header"))?
+        .to_str()
+        .map_err(anyhow::Error::from)?;
+    let scheme = uri
+        .scheme_str()
+        .or_else(|| {
+            request
+                .headers()
+                .get("x-forwarded-proto")
+                .and_then(|value| value.to_str().ok())
+        })
+        .unwrap_or("https");
+    let current_url = format!("{scheme}://{host}{}", uri.path());
+    let index = tokio::fs::read_to_string(&state.spa_index)
+        .await
+        .map_err(anyhow::Error::from)?;
+    let room = if let Some(room_code) = uri
+        .path()
+        .strip_prefix("/r/")
+        .filter(|room_code| !room_code.is_empty() && !room_code.contains('/'))
+    {
+        let room_code = room_code.to_uppercase();
+        state.rooms.read().await.get(&room_code).cloned()
+    } else {
+        None
+    };
+    let file_id = if let Some(room) = room {
+        let room = room.read().await;
+        match &room.video_state {
+            room::VideoState::Video(file_id, _) => Some(file_id.clone()),
+            room::VideoState::NoVideo(()) => None,
+        }
+    } else {
+        None
+    };
+
+    let title = match file_id.as_deref() {
+        Some(file_id) => format!("Cinema - {file_id}"),
+        None => "Cinema".to_string(),
+    };
+    let card_url = format!("{scheme}://{host}/card.svg");
+    let metadata = html! {
+        title { (title) }
+        meta name="description" content="Self-hosted watch-party streaming app ❤️";
+        meta property="og:type" content="website";
+        meta property="og:site_name" content="Cinema";
+        meta property="og:title" content=(title);
+        meta property="og:description" content="📺🍿👀🍿👀🍿👀";
+        meta property="og:url" content=(current_url);
+        meta property="og:image" content=(card_url);
+        meta name="twitter:card" content="summary";
+        meta name="twitter:title" content=(title);
+        meta name="twitter:description" content="📺🍿👀🍿👀🍿👀";
+        meta name="twitter:image" content=(card_url);
+    }
+    .into_string();
+    let head_end = index
+        .find("</head>")
+        .ok_or_else(|| anyhow::anyhow!("index.html does not contain </head>"))?;
+    let index = format!("{}{}{}", &index[..head_end], metadata, &index[head_end..]);
+
+    Ok(Html(index).into_response())
 }
 
 async fn handle_room(
