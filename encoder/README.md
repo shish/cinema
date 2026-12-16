@@ -1,6 +1,6 @@
 # Cinema Encoder
 
-Monitors a folder for new video files and encodes them into HLS format with metadata for use with Cinema Viewer.
+Monitors a folder for new video files and encodes them into HLS format with metadata for use with Cinema Projector.
 
 ```bash
 uv run encoder \

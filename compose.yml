@@ -1,13 +1,8 @@
 services:
-  frontend:
-    build: ./frontend
+  projector:
+    build: ./projector
     ports:
-      - "2002:3000"
-
-  backend:
-    build: ./backend
-    ports:
-      - "2001:2001"
+      - "2002:2001"
     volumes:
       - ${MEDIA_PATH:-./media}/processed:/media/processed:ro
 

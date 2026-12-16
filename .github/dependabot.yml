@@ -9,7 +9,7 @@ updates:
 - package-ecosystem: npm
   assignees:
     - shish
-  directory: /frontend
+  directory: /projector/frontend
   schedule:
     interval: monthly
   groups:
@@ -32,7 +32,7 @@ updates:
 - package-ecosystem: cargo
   assignees:
     - shish
-  directory: /backend
+  directory: /projector/backend
   schedule:
     interval: monthly
   groups:
@@ -42,18 +42,12 @@ updates:
 - package-ecosystem: docker
   assignees:
     - shish
-  directory: /backend
+  directory: /projector
   schedule:
     interval: monthly
 - package-ecosystem: docker
   assignees:
     - shish
   directory: /encoder
-  schedule:
-    interval: monthly
-- package-ecosystem: docker
-  assignees:
-    - shish
-  directory: /frontend
   schedule:
     interval: monthly

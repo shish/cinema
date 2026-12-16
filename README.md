@@ -12,14 +12,10 @@ A thing to watch videos at the same time as other people
 
 # Components
 
-## Frontend
+## Projector
 
-Send commands to the backend, handles broadcast messages like "begin playing blah.mp4" ([Docs](./frontend/README.md))
-
-## Backend
-
-Accepts commands, authenticates, broadcasts state updates ([Docs](./backend/README.md))
+Serves the web interface and accepts commands, authenticates, and broadcasts state updates ([Docs](./projector/README.md))
 
 ## Encoder
 
-Monitors a folder for new video files and encodes them into HLS format with metadata for use with Cinema Viewer ([Docs](./encoder/README.md))
+Monitors a folder for new video files and encodes them into HLS format with metadata for use with Cinema Projector ([Docs](./encoder/README.md))

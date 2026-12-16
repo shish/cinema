@@ -14,7 +14,10 @@ use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 use tokio::net::TcpListener;
 use tokio::sync::RwLock;
-use tower_http::{services::ServeDir, trace::TraceLayer};
+use tower_http::{
+    services::{ServeDir, ServeFile},
+    trace::TraceLayer,
+};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
 mod errs;
@@ -39,6 +42,9 @@ pub struct Args {
     /// Where the source videos are
     #[clap(short = 'm', default_value = "/media/processed")]
     pub movies: PathBuf,
+    /// Where the single-page application files are
+    #[clap(long, default_value = "dist")]
+    pub spa: PathBuf,
 }
 
 #[tokio::main]
@@ -58,10 +64,12 @@ async fn main() -> anyhow::Result<()> {
         rooms: RwLock::new(rooms),
         movie_dir: args.movies,
     });
+    let spa_index = args.spa.join("index.html");
     let app = Router::new()
         .route("/api/time", get(handle_time))
         .route("/api/room", get(handle_room))
         .nest_service("/files/", ServeDir::new(&app_state.movie_dir))
+        .fallback_service(ServeDir::new(args.spa).fallback(ServeFile::new(spa_index)))
         .layer(TraceLayer::new_for_http())
         .with_state(app_state);
 
