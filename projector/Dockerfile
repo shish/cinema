@@ -7,13 +7,13 @@ RUN npm run build
 FROM build-frontend AS test-frontend
 RUN npm test
 
-FROM rust:1.99 AS build-backend
+FROM rust:1.100 AS build-backend
 COPY backend /app/backend
 WORKDIR /app/backend
 RUN cargo build --release --bin cinema && \
     cp target/release/cinema /app/cinema
 
-FROM rust:1.99 AS test-backend
+FROM rust:1.100 AS test-backend
 COPY backend /app/backend
 WORKDIR /app/backend
 RUN cargo test
