@@ -34,6 +34,12 @@ pub struct LoginArgs {
     sess: String,
 }
 
+#[derive(Debug, Deserialize, Clone)]
+struct MovieMetadata {
+    title: String,
+    thumbnail: String,
+}
+
 struct AppState {
     rooms: RwLock<HashMap<String, Arc<RwLock<room::Room>>>>,
     movie_dir: PathBuf,
@@ -146,11 +152,24 @@ async fn serve_index(
         None
     };
 
-    let title = match file_id.as_deref() {
-        Some(file_id) => format!("Cinema - {file_id}"),
-        None => "Cinema".to_string(),
+    let movie = if let Some(file_id) = file_id.as_deref() {
+        let movies_path = state.movie_dir.join("movies.json");
+        let movies = tokio::fs::read_to_string(movies_path)
+            .await
+            .map_err(anyhow::Error::from)?;
+        let movies: HashMap<String, MovieMetadata> =
+            serde_json::from_str(&movies).map_err(anyhow::Error::from)?;
+        movies.get(file_id).cloned()
+    } else {
+        None
     };
-    let card_url = format!("{scheme}://{host}/card.svg");
+    let (title, image_url) = match movie {
+        Some(movie) => (
+            format!("Cinema - {}", movie.title),
+            format!("{scheme}://{host}/files/{}", &movie.thumbnail),
+        ),
+        None => ("Cinema".to_string(), format!("{scheme}://{host}/card.jpg")),
+    };
     let metadata = html! {
         title { (title) }
         meta name="description" content="Self-hosted watch-party streaming app ❤️";
@@ -159,11 +178,11 @@ async fn serve_index(
         meta property="og:title" content=(title);
         meta property="og:description" content="📺🍿👀🍿👀🍿👀";
         meta property="og:url" content=(current_url);
-        meta property="og:image" content=(card_url);
+        meta property="og:image" content=(image_url);
         meta name="twitter:card" content="summary";
         meta name="twitter:title" content=(title);
         meta name="twitter:description" content="📺🍿👀🍿👀🍿👀";
-        meta name="twitter:image" content=(card_url);
+        meta name="twitter:image" content=(image_url);
     }
     .into_string();
     let head_end = index
