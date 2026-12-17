@@ -13,9 +13,9 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "ruff>=0.17.6",
-    "ty>=1.1.0",
-    "types-tqdm>=4.70.0.20261122",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+    "types-tqdm>=4.70.0.20261204",
 ]
 
 [tool.uv]
