@@ -29,6 +29,7 @@ class Cache:
     >>> cache2.get("key")
     'bar'
     """
+
     def __init__(self, path: Path):
         self.path = path
         self.storage: dict[str, t.Any] = {}
@@ -36,7 +37,7 @@ class Cache:
         if self.path.exists():
             try:
                 self.storage = json.loads(self.path.read_text())
-            except (OSError, json.JSONDecodeError):
+            except OSError, json.JSONDecodeError:
                 log.warning("Failed to load cache, starting fresh")
                 self.storage = {}
 

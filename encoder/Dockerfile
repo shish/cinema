@@ -9,10 +9,7 @@ RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
 COPY . /app
 
 FROM base AS test
-RUN uv sync --locked && \
-    uv run pytest && \
-    uv run ruff check && \
-    uv run ty check
+RUN uv sync --locked && uv run pytest
 
 FROM base AS production
 RUN uv sync --locked --no-dev

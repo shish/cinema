@@ -15,7 +15,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
     "ty>=1.5.0",
-    "types-tqdm>=4.70.0.20261227",
+    "pytest-ruff",
+    "pytest-ty",
+    "types-tqdm>=4.70.0.20261122",
 ]
 
 [tool.uv]
@@ -25,4 +27,4 @@ package = true
 encoder = "encoder.__main__:main"
 
 [tool.pytest.ini_options]
-addopts = ["--doctest-modules"]
+addopts = ["--doctest-modules", "--ty", "--ruff", "--ruff-format"]
