@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "scripts": {
         "build": "rsbuild build",
+        "check": "npx biome ci . && npx tsc --noEmit && npm test",
         "lint": "biome check --write",
         "serve": "rsbuild dev",
         "format": "biome format --write",

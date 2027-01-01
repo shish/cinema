@@ -37,7 +37,6 @@ export function MainVideo({
 
     // Get the actual video element from the custom element
     // We want this to run when the ref changes (TODO: *does* it run when the ref changes?)
-    // biome-ignore lint/correctness/useExhaustiveDependencies: see above
     useEffect(() => {
         if (hlsRef.current) {
             const video = hlsRef.current.getVideoElement();

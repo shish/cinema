@@ -16,6 +16,7 @@ dev = [
     "ruff>=0.17.8",
     "ty>=1.5.0",
     "pytest-ruff",
+    "pytest-cov",
     "pytest-ty",
     "types-tqdm>=4.70.0.20261122",
 ]
@@ -26,5 +27,5 @@ package = true
 [project.scripts]
 encoder = "encoder.__main__:main"
 
-[tool.pytest.ini_options]
-addopts = ["--doctest-modules", "--ty", "--ruff", "--ruff-format"]
+[tool.pytest]
+addopts = ["--doctest-modules", "--cov", "--ty", "--ruff", "--ruff-format"]

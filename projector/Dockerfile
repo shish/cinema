@@ -1,11 +1,11 @@
 FROM node:26 AS build-frontend
 COPY frontend /app/frontend
 WORKDIR /app/frontend
-RUN npm install
+RUN npm ci
 RUN npm run build
 
 FROM build-frontend AS test-frontend
-RUN npm run lint && npx tsc --noEmit && npm test
+RUN npm run check
 
 FROM rust:1.101 AS build-backend
 COPY backend /app/backend

@@ -30,6 +30,7 @@ const mockMovie: Movie = {
     id: 'test-movie-1',
     title: 'Big Buck Bunny',
     video: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+    duration: 596,
     subtitles: '',
     thumbnail: 'https://placecats.com/640/360',
 };

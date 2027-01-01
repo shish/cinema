@@ -149,7 +149,6 @@ export function ChatLog({ log, users }: { log: Array<ChatMessage>; users: string
     // we really *do* want to run this every time `log` changes, even though
     // the code "doesn't depend on log" (logBox.scrollHeight *does* depend on
     // log)
-    // biome-ignore lint/correctness/useExhaustiveDependencies: see above
     useEffect(() => {
         if (logBox.current === null) return;
         logBox.current.scrollTop = logBox.current.scrollHeight;
@@ -161,7 +160,6 @@ export function ChatLog({ log, users }: { log: Array<ChatMessage>; users: string
                 {log.map((p, n) => (
                     // Using index as key is usually bad, but here we assume log entries
                     // are immutable and only ever appended to, so it should be fine
-                    // biome-ignore lint/suspicious/noArrayIndexKey: see above
                     <li key={n} className={p.type}>
                         <span className={css.timestamp}>{absolute_timestamp(p.absolute_timestamp)}</span>
                         <span className={css.user}>
@@ -213,7 +211,6 @@ export function ChatInput({ users = [], commands }: { users: string[]; commands:
     // Auto-resize textarea based on content
     // This doesn't use `input` itself, but chatInput.current.scrollHeight changes
     // when `input` changes, so we need to run this effect whenever `input` changes
-    // biome-ignore lint/correctness/useExhaustiveDependencies: see above
     useEffect(() => {
         if (chatInput.current) {
             chatInput.current.style.height = 'auto';
