@@ -19,7 +19,7 @@ updates:
   ignore:
     - dependency-name: "react"
     - dependency-name: "react-dom"
-- package-ecosystem: pip
+- package-ecosystem: uv
   assignees:
     - shish
   directory: /encoder
