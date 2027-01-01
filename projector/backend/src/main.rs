@@ -166,7 +166,7 @@ async fn serve_index(
     let (title, image_url) = match movie {
         Some(movie) => (
             format!("Cinema - {}", movie.title),
-            format!("{scheme}://{host}/files/{}", &movie.thumbnail),
+            format!("{scheme}://{host}/files/{}", movie.thumbnail),
         ),
         None => ("Cinema".to_string(), format!("{scheme}://{host}/card.jpg")),
     };
