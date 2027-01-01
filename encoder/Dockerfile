@@ -1,4 +1,4 @@
-FROM astral/uv:0.13.15-alpine AS base
+FROM astral/uv:0.14.0-alpine AS base
 WORKDIR /app
 # the default is /root/.uv, which isn't usable when running as a non-root user
 ENV HOME=/home/nonroot
