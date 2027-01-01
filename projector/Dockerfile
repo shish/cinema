@@ -5,7 +5,7 @@ RUN npm install
 RUN npm run build
 
 FROM build-frontend AS test-frontend
-RUN npm test
+RUN npm run lint && npx tsc --noEmit && npm test
 
 FROM rust:1.101 AS build-backend
 COPY backend /app/backend
@@ -16,7 +16,8 @@ RUN cargo build --release --bin cinema && \
 FROM rust:1.101 AS test-backend
 COPY backend /app/backend
 WORKDIR /app/backend
-RUN cargo test
+RUN rustup component add rustfmt clippy
+RUN cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 
 FROM debian:stable-slim AS production
 EXPOSE 2001
