@@ -20,7 +20,7 @@
         "@shish2k/react-faicon": "^0.1.0",
         "@shish2k/react-use-servertime": "^0.1.0",
         "@testing-library/user-event": "^14.6.15",
-        "emoji-picker-react": "^5.1.5",
+        "emoji-picker-react": "^5.8.0",
         "emojilib": "^4.0.3",
         "hls.js": "^1.7.5",
         "jsonpatch": "^3.1.0",
@@ -30,17 +30,17 @@
         "usehooks-ts": "^3.1.1"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.6.11",
+        "@biomejs/biome": "^2.6.12",
         "@rsbuild/core": "^2.3.10",
         "@rsbuild/plugin-react": "^2.1.1",
-        "@rsbuild/plugin-sass": "^2.0.1",
-        "@storybook/addon-a11y": "^11.0",
-        "@storybook/addon-docs": "^11.0",
+        "@rsbuild/plugin-sass": "^2.1.1",
+        "@storybook/addon-a11y": "^11.1",
+        "@storybook/addon-docs": "^11.1",
         "@types/react": "^18.3.3",
         "@types/react-dom": "^18.3.0",
         "storybook": "^11.0",
-        "storybook-react-rsbuild": "^4.0",
-        "typescript": "^7.0",
+        "storybook-react-rsbuild": "^4.1",
+        "typescript": "^7.1",
         "vitest": "^5.1.2"
     }
 }
