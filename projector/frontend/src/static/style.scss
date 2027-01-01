@@ -129,8 +129,7 @@ MAIN {
 MAIN.login {
     grid-template:
         "header" min-content
-        "content" 1fr
-        / 1fr;
+        "content" 1fr / 1fr;
     text-align: center;
 
     ARTICLE {
@@ -155,10 +154,6 @@ MAIN.login {
             font-family: inherit;
             background: #2b2a33;
             outline: none;
-
-            &:focus {
-                border-color: var(--link);
-            }
         }
 
         INPUT[type="text"] {
@@ -168,18 +163,16 @@ MAIN.login {
         BUTTON {
             border-color: var(--grid-lighter) var(--grid-darker) var(--grid-darker) var(--grid-lighter);
         }
+
+        INPUT[type="text"],
+        BUTTON {
+            &:focus {
+                border-color: var(--link);
+            }
+        }
     }
 }
 
-MAIN.room.nochat {
-    #chat {
-        display: none;
-    }
-
-    #viewer_list {
-        display: none;
-    }
-}
 MAIN.room.user {
     #video {
         [data-role="controls"] {
@@ -193,8 +186,7 @@ MAIN.room {
         grid-template:
             "header   header" min-content
             "video    chat  " 1fr
-            "viewers  chat  " min-content
-            / 1fr min-content;
+            "viewers  chat  " min-content / 1fr min-content;
     }
 
     @media (orientation: portrait) {
@@ -202,8 +194,7 @@ MAIN.room {
             "header " min-content
             "video  " min-content
             "chat   " 1fr
-            "viewers" min-content
-            / 1fr;
+            "viewers" min-content / 1fr;
     }
 
     #video {
@@ -222,5 +213,15 @@ MAIN.room {
 
     #viewer_list {
         grid-area: viewers;
+    }
+}
+
+MAIN.room.nochat {
+    #chat {
+        display: none;
+    }
+
+    #viewer_list {
+        display: none;
     }
 }

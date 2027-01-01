@@ -1,20 +1,20 @@
-import { defineConfig } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import { pluginSass } from "@rsbuild/plugin-sass";
+import { defineConfig } from '@rsbuild/core';
+import { pluginReact } from '@rsbuild/plugin-react';
+import { pluginSass } from '@rsbuild/plugin-sass';
 
-const backend = process.env.CINEMA_BACKEND ?? "http://127.0.0.1:2001";
+const backend = process.env.CINEMA_BACKEND ?? 'http://127.0.0.1:2001';
 
 export default defineConfig({
     plugins: [pluginReact(), pluginSass()],
     html: {
-        title: "Cinema",
-        favicon: "src/static/favicon.svg",
-        template: "src/static/index.html",
+        title: 'Cinema',
+        favicon: 'src/static/favicon.svg',
+        template: 'src/static/index.html',
     },
     server: {
         proxy: {
-            "/files": { target: backend },
-            "/api": { target: backend, ws: true },
+            '/files': { target: backend },
+            '/api': { target: backend, ws: true },
         },
     },
 });

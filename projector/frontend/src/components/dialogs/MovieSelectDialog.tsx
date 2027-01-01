@@ -81,7 +81,9 @@ export function MovieSelectDialog({
                                     onClick={() => handleMovieSelect(movieId)}
                                 >
                                     <img src={based(movie.thumbnail)} alt={movie.title} />
-                                    <div className={css.movieDuration}>{movie.duration ? ts2hms(movie.duration) : '??:??'}</div>
+                                    <div className={css.movieDuration}>
+                                        {movie.duration ? ts2hms(movie.duration) : '??:??'}
+                                    </div>
                                     <div className={css.movieTitle} title={minititle(folder, movie.title)}>
                                         {minititle(folder, movie.title)}
                                     </div>

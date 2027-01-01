@@ -23,7 +23,7 @@
 
         UL {
             margin: 0;
-            padding: .5rem;
+            padding: 0.5rem;
 
             LI {
                 display: block;
@@ -93,23 +93,23 @@
         position: relative;
         gap: 1px;
 
-        &>TEXTAREA {
+        & > TEXTAREA {
             flex: 1 1 auto;
-            font-size: .9rem;
+            font-size: 0.9rem;
             min-height: 2rem;
             border: none;
             outline: none;
             margin: 0;
-            padding: .5rem .5rem;
+            padding: 0.5rem 0.5rem;
             font-family: inherit;
             resize: none;
         }
-        &>DIV {
+        & > DIV {
             flex: 0 0 auto;
-            &>BUTTON {
+            & > BUTTON {
                 width: 100%;
                 height: 100%;
-                padding: 0 .5rem;
+                padding: 0 0.5rem;
                 font-size: 1rem;
                 border: none;
                 background: var(--header);
